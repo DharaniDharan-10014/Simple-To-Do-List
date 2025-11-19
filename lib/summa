@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp( MainApp());
+}
+
+class MainApp extends StatefulWidget {
+   MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+
+  String ad = "No text is there";
+  TextEditingController tc = TextEditingController();
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Column(
+          children: [
+            Container(
+              padding: EdgeInsets.all(20),
+              child: TextField(
+                controller: tc,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  label: Text("Enter a message")
+                ),
+              ),
+            ),
+            MaterialButton(
+              height: 50,
+              color: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(10)),
+              onPressed:
+            (){
+              setState(() {
+                ad = tc.text;
+              });
+            },
+            child: Text("Click"),
+            ),
+          Text(ad)
+          ],
+          
+        ),
+      ),
+    );
+  }
+}
